@@ -1,0 +1,5126 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.AnalysisResponse": {
+      "properties": {
+        "absolute_change": {
+          "example": 1149.04,
+          "type": "number"
+        },
+        "annotations": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "annotations_point_count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "annotations_source_url": {
+          "example": "https://www.coingecko.com/price_charts/bitcoin/chart_insight/annotations?range=h24",
+          "type": "string"
+        },
+        "fetched_at": {
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "first_price": {
+          "example": 75386.89,
+          "type": "number"
+        },
+        "high_low_range_percent": {
+          "example": 2.48,
+          "type": "number"
+        },
+        "id": {
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "last_price": {
+          "example": 76535.94,
+          "type": "number"
+        },
+        "max_price": {
+          "example": 77216.4,
+          "type": "number"
+        },
+        "min_price": {
+          "example": 75344.2,
+          "type": "number"
+        },
+        "percent_change": {
+          "example": 1.52,
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/coingecko.ChartPoint"
+          },
+          "type": "array"
+        },
+        "points_count": {
+          "example": 288,
+          "type": "integer"
+        },
+        "range": {
+          "example": "24h",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://www.coingecko.com/price_charts/bitcoin/usd/24_hours.json",
+          "type": "string"
+        },
+        "vs_currency": {
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "description": "Coin categories, one row per category.",
+          "items": {
+            "$ref": "#/definitions/coingecko.CategoryRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of categories returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/categories",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.CategoryCoinRow": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": 0.01,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 0.03,
+          "type": "number"
+        },
+        "change_30d_percent": {
+          "description": "Price change over the last 30 days, in percent.",
+          "example": 0.1,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Price change over the last 7 days, in percent.",
+          "example": -0.02,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "fully_diluted_valuation": {
+          "description": "Fully diluted valuation.",
+          "example": 151000000000,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "tether",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/325/standard/Tether.png",
+          "type": "string"
+        },
+        "market_cap": {
+          "description": "Market capitalisation of the coin.",
+          "example": 150000000000,
+          "type": "number"
+        },
+        "market_cap_fdv_ratio": {
+          "description": "Market capitalisation divided by fully diluted valuation.",
+          "example": 0.99,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Tether",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 1,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 1,
+          "type": "integer"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "USDT",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/tether",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 100000000000,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.CategoryCoinsResponse": {
+      "properties": {
+        "coins": {
+          "description": "Coins in the category on this page.",
+          "items": {
+            "$ref": "#/definitions/coingecko.CategoryCoinRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of coins returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name of the category.",
+          "example": "Stablecoins",
+          "type": "string"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "slug": {
+          "description": "URL slug of the category.",
+          "example": "stablecoins",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/categories/stablecoins?page=1",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.CategoryRow": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Change in the category market cap over the last hour, in percent.",
+          "example": 0.2,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Change in the category market cap over the last 24 hours, in percent.",
+          "example": 1.4,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Change in the category market cap over the last 7 days, in percent.",
+          "example": -2.1,
+          "type": "number"
+        },
+        "coin_count": {
+          "description": "Number of coins in the category.",
+          "example": 128,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko category id.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "market_cap": {
+          "description": "Combined market capitalisation of the category.",
+          "example": 2533816836729,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the category.",
+          "example": "Layer 1",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the category in the categories table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "slug": {
+          "description": "URL slug of the category. Use it with the category coins endpoint.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the category page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/categories/layer-1",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Combined trading volume of the category over the last 24 hours.",
+          "example": 813530873,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ChainDetailResponse": {
+      "properties": {
+        "coins": {
+          "description": "Coins on the chain.",
+          "items": {
+            "$ref": "#/definitions/coingecko.CategoryCoinRow"
+          },
+          "type": "array"
+        },
+        "collections": {
+          "description": "NFT collections on the chain.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NFTCollectionRow"
+          },
+          "type": "array"
+        },
+        "exchanges": {
+          "description": "Decentralised exchanges on the chain.",
+          "items": {
+            "$ref": "#/definitions/coingecko.ChainExchangeRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "id": {
+          "description": "CoinGecko chain id.",
+          "example": "ethereum",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of rows returned per list.",
+          "example": 20,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name of the chain.",
+          "example": "Ethereum",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/chains/ethereum",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ChainExchangeRow": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko exchange id.",
+          "example": "uniswap-v3-ethereum",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the exchange logo.",
+          "example": "https://assets.coingecko.com/markets/images/665/small/uniswap-v3.png",
+          "type": "string"
+        },
+        "market_share_percent": {
+          "description": "Share of the chain's exchange volume held by this exchange, in percent.",
+          "example": 8.5,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the exchange.",
+          "example": "Uniswap V3 (Ethereum)",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the exchange in the chain's exchange table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Link to the exchange page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/exchanges/uniswap-v3-ethereum",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume on the chain over the last 24 hours.",
+          "example": 1200000000,
+          "type": "number"
+        },
+        "volume_24h_text": {
+          "description": "24-hour trading volume as CoinGecko displays it, for example `$1,200,000,000`.",
+          "example": "$1,200,000,000",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ChainRow": {
+      "properties": {
+        "change_24h_percent": {
+          "description": "Change over the last 24 hours, in percent.",
+          "example": 1.2,
+          "type": "number"
+        },
+        "change_30d_percent": {
+          "description": "Change over the last 30 days, in percent.",
+          "example": 8.9,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Change over the last 7 days, in percent.",
+          "example": -3.4,
+          "type": "number"
+        },
+        "coin_count": {
+          "description": "Number of coins on the chain.",
+          "example": 1284,
+          "type": "integer"
+        },
+        "dominance_percent": {
+          "description": "Dominance of the chain in percent, as shown in the chains table.",
+          "example": 52.3,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko chain id. Use it with the chain endpoint.",
+          "example": "ethereum",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the chain logo.",
+          "example": "https://assets.coingecko.com/asset_platforms/images/279/small/ethereum.png",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the chain.",
+          "example": "Ethereum",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the chain in the chains table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "top_gainers": {
+          "description": "Names of the best-performing coins on the chain.",
+          "example": [
+            "Uniswap",
+            "Lido DAO"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tvl": {
+          "description": "Total value locked on the chain.",
+          "example": 74500000000,
+          "type": "number"
+        },
+        "url": {
+          "description": "Link to the chain page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/chains/ethereum",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume on the chain over the last 24 hours.",
+          "example": 18350000000,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ChainsResponse": {
+      "properties": {
+        "chains": {
+          "description": "Blockchains, one row per chain.",
+          "items": {
+            "$ref": "#/definitions/coingecko.ChainRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of chains returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/chains",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ChartPoint": {
+      "properties": {
+        "datetime": {
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "price": {
+          "example": 75386.89,
+          "type": "number"
+        },
+        "timestamp": {
+          "example": 1779556795943,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.CoinResponse": {
+      "properties": {
+        "categories": {
+          "description": "Names of the CoinGecko categories the coin belongs to.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": -0.1,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Price change over the last 7 days, in percent.",
+          "example": -1.9,
+          "type": "number"
+        },
+        "circulating_supply": {
+          "description": "Number of coins currently in circulation.",
+          "example": 20033818,
+          "type": "number"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "fully_diluted_valuation": {
+          "description": "Fully diluted valuation.",
+          "example": 1533816836729,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "links": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Outbound links for the coin, keyed by kind: `website`, `whitepaper`, `github`, `twitter` or `reddit`. Only kinds CoinGecko lists are present.",
+          "type": "object"
+        },
+        "market_cap": {
+          "description": "Market capitalisation of the coin.",
+          "example": 1533816836729,
+          "type": "number"
+        },
+        "max_supply": {
+          "description": "Maximum number of coins that can ever exist.",
+          "example": 21000000,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 76535.94,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "total_supply": {
+          "description": "Total number of coins that exist now.",
+          "example": 20033818,
+          "type": "number"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 26813530873,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ExchangeDetailResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "id": {
+          "description": "CoinGecko exchange id.",
+          "example": "binance",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Exchange table kind. Currently always `spot`.",
+          "example": "spot",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of markets returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "markets": {
+          "description": "Trading pairs listed on the exchange, one row per pair.",
+          "items": {
+            "$ref": "#/definitions/coingecko.ExchangeMarketRow"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name of the exchange.",
+          "example": "Binance",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/exchanges/binance",
+          "type": "string"
+        },
+        "trust_score": {
+          "description": "CoinGecko trust score of the exchange, shown on a scale up to 10.",
+          "example": 10,
+          "type": "number"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 23789315893,
+          "type": "number"
+        },
+        "volume_24h_text": {
+          "description": "24-hour trading volume as CoinGecko displays it, for example `$23,789,315,893`.",
+          "example": "$23,789,315,893",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ExchangeMarketRow": {
+      "properties": {
+        "coin_id": {
+          "description": "CoinGecko id of the base coin.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "coin_name": {
+          "description": "Name of the base coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "coin_symbol": {
+          "description": "Ticker symbol of the base coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "coin_url": {
+          "description": "Link to the base coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        },
+        "depth_minus_2_percent": {
+          "description": "Order book depth within 2% below the price.",
+          "example": 1100000,
+          "type": "number"
+        },
+        "depth_plus_2_percent": {
+          "description": "Order book depth within 2% above the price.",
+          "example": 1200000,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "last_updated": {
+          "description": "When the pair was last updated, as CoinGecko words it, for example `Recently`.",
+          "example": "Recently",
+          "type": "string"
+        },
+        "pair": {
+          "description": "Trading pair, for example `BTC/USDT`.",
+          "example": "BTC/USDT",
+          "type": "string"
+        },
+        "price": {
+          "description": "Last price of the pair.",
+          "example": 76535.94,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Position of the pair in the exchange's market table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "spread_percent": {
+          "description": "Bid-ask spread of the pair, in percent.",
+          "example": 0.01,
+          "type": "number"
+        },
+        "volume_24h": {
+          "description": "Trading volume of the pair over the last 24 hours.",
+          "example": 2100000000,
+          "type": "number"
+        },
+        "volume_percent": {
+          "description": "Share of the exchange's trading volume that this pair accounts for, in percent.",
+          "example": 8.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ExchangeRow": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko exchange id. Use it with the exchange endpoint.",
+          "example": "binance",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the exchange logo.",
+          "example": "https://assets.coingecko.com/markets/images/52/small/binance.jpg",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Exchange table the row belongs to, for example `spot`.",
+          "example": "spot",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the exchange.",
+          "example": "Binance",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the exchange in the exchanges table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "trust_score": {
+          "description": "CoinGecko trust score of the exchange, shown on a scale up to 10.",
+          "example": 10,
+          "type": "number"
+        },
+        "url": {
+          "description": "Link to the exchange page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/exchanges/binance",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 23789315893,
+          "type": "number"
+        },
+        "volume_24h_text": {
+          "description": "24-hour trading volume as CoinGecko displays it, for example `$23,789,315,893`.",
+          "example": "$23,789,315,893",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.ExchangesResponse": {
+      "properties": {
+        "exchanges": {
+          "description": "Exchanges on this page, one row per exchange.",
+          "items": {
+            "$ref": "#/definitions/coingecko.ExchangeRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Exchange table returned: `spot`, `dex`, `derivatives` or `perp_dex`.",
+          "example": "spot",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of exchanges returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/exchanges",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GainerLoserRow": {
+      "properties": {
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 52.3,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "seda",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/1/standard/token.png",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "SEDA",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 0.06493,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 514,
+          "type": "integer"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "SEDA",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/seda",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 2262031,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GainersLosersResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "gainers": {
+          "description": "Coins with the largest 24-hour price gains.",
+          "items": {
+            "$ref": "#/definitions/coingecko.GainerLoserRow"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "description": "Maximum number of rows returned per list.",
+          "example": 20,
+          "type": "integer"
+        },
+        "losers": {
+          "description": "Coins with the largest 24-hour price losses.",
+          "items": {
+            "$ref": "#/definitions/coingecko.GainerLoserRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/crypto-gainers-losers",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GlobalChartPoint": {
+      "properties": {
+        "datetime": {
+          "description": "Time of the point, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "timestamp": {
+          "description": "Time of the point, in Unix milliseconds.",
+          "example": 1779556795943,
+          "type": "integer"
+        },
+        "value": {
+          "description": "Value of the series at that time.",
+          "example": 2670000000000,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GlobalChartSeries": {
+      "properties": {
+        "name": {
+          "description": "Name of the data series.",
+          "example": "market_cap",
+          "type": "string"
+        },
+        "points": {
+          "description": "Time-ordered points of the series.",
+          "items": {
+            "$ref": "#/definitions/coingecko.GlobalChartPoint"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GlobalChartsResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Chart returned: `total_market_cap`, `bitcoin_dominance`, `altcoin_market_cap` or `defi_market_cap`.",
+          "example": "total_market_cap",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of points returned per series.",
+          "example": 120,
+          "type": "integer"
+        },
+        "range": {
+          "description": "Time range covered: `24h`, `7d`, `14d`, `30d`, `90d`, `1y` or `max`.",
+          "example": "90d",
+          "type": "string"
+        },
+        "series": {
+          "description": "Data series of the chart.",
+          "items": {
+            "$ref": "#/definitions/coingecko.GlobalChartSeries"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/etl2/global_charts/usd/total_market_cap?duration=90&locale=en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.GlobalResponse": {
+      "properties": {
+        "bitcoin_dominance_percent": {
+          "description": "Bitcoin share of the total crypto market capitalisation, in percent.",
+          "example": 50.6,
+          "type": "number"
+        },
+        "bitcoin_market_cap_usd": {
+          "description": "Bitcoin market capitalisation, in US dollars.",
+          "example": 1350000000000,
+          "type": "number"
+        },
+        "categories_tracked": {
+          "description": "Number of categories CoinGecko tracks.",
+          "example": 308,
+          "type": "integer"
+        },
+        "coins_tracked": {
+          "description": "Number of coins CoinGecko tracks.",
+          "example": 17677,
+          "type": "integer"
+        },
+        "ethereum_dominance_percent": {
+          "description": "Ethereum share of the total crypto market capitalisation, in percent.",
+          "example": 17.2,
+          "type": "number"
+        },
+        "exchanges_tracked": {
+          "description": "Number of exchanges CoinGecko tracks.",
+          "example": 1233,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "market_cap_change_1y_percent": {
+          "description": "Change in total market capitalisation over the last year, in percent.",
+          "example": 68.4,
+          "type": "number"
+        },
+        "market_cap_change_24h_percent": {
+          "description": "Change in total market capitalisation over the last 24 hours, in percent.",
+          "example": 1.2,
+          "type": "number"
+        },
+        "market_cap_usd": {
+          "description": "Total crypto market capitalisation, in US dollars.",
+          "example": 2670000000000,
+          "type": "number"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/charts",
+          "type": "string"
+        },
+        "stablecoin_market_cap_usd": {
+          "description": "Combined stablecoin market capitalisation, in US dollars.",
+          "example": 161000000000,
+          "type": "number"
+        },
+        "stablecoin_share_percent": {
+          "description": "Stablecoin share of the total crypto market capitalisation, in percent.",
+          "example": 6.03,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.LearnArticle": {
+      "properties": {
+        "author": {
+          "description": "Name of the article author.",
+          "example": "CoinGecko",
+          "type": "string"
+        },
+        "category": {
+          "description": "Learn category of the article, for example `Guides`.",
+          "example": "Guides",
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Short excerpt of the article.",
+          "example": "A beginner guide to Bitcoin.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the article image.",
+          "example": "https://assets.coingecko.com/learn/image.jpg",
+          "type": "string"
+        },
+        "published_date": {
+          "description": "Publication date as CoinGecko displays it, for example `May 25, 2026`.",
+          "example": "May 25, 2026",
+          "type": "string"
+        },
+        "rating_score": {
+          "description": "Average reader rating.",
+          "example": 4.8,
+          "type": "number"
+        },
+        "rating_text": {
+          "description": "Reader rating as CoinGecko displays it, for example `4.8 (120 votes)`.",
+          "example": "4.8 (120 votes)",
+          "type": "string"
+        },
+        "rating_votes": {
+          "description": "Number of reader votes behind the rating.",
+          "example": 120,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title of the article.",
+          "example": "What Is Bitcoin?",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the article.",
+          "example": "https://www.coingecko.com/learn/what-is-bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.LearnArticlesResponse": {
+      "properties": {
+        "articles": {
+          "description": "Articles from CoinGecko Learn.",
+          "items": {
+            "$ref": "#/definitions/coingecko.LearnArticle"
+          },
+          "type": "array"
+        },
+        "category": {
+          "description": "Learn category returned.",
+          "example": "latest",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of articles returned.",
+          "example": 20,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/learn/latest?locale=en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.MarketCoin": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": -0.1,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Price change over the last 7 days, in percent.",
+          "example": -1.9,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko coin id. Use it with the coin endpoint.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/1/standard/bitcoin.png",
+          "type": "string"
+        },
+        "market_cap": {
+          "description": "Market capitalisation of the coin.",
+          "example": 1533816836729,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 76535.94,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 1,
+          "type": "integer"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 26813530873,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.MarketsResponse": {
+      "properties": {
+        "coins": {
+          "description": "Coins on this page of the market table, ordered by market cap rank.",
+          "items": {
+            "$ref": "#/definitions/coingecko.MarketCoin"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of coins returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/?page=1",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NFTCategoryResponse": {
+      "properties": {
+        "collections": {
+          "description": "NFT collections in the category on this page.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NFTCollectionRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of collections returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "name": {
+          "description": "NFT category name.",
+          "example": "Metaverse",
+          "type": "string"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "slug": {
+          "description": "URL slug of the NFT category.",
+          "example": "metaverse",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/nft/categories/metaverse?page=1",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NFTCollectionRow": {
+      "properties": {
+        "chain": {
+          "description": "Blockchain the collection lives on, for example `Ethereum`.",
+          "example": "Ethereum",
+          "type": "string"
+        },
+        "change_24h_percent": {
+          "description": "Floor price change over the last 24 hours, in percent.",
+          "example": 1.2,
+          "type": "number"
+        },
+        "change_30d_percent": {
+          "description": "Floor price change over the last 30 days, in percent.",
+          "example": 8.9,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Floor price change over the last 7 days, in percent.",
+          "example": -3.4,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "floor_price_native": {
+          "description": "Floor price in the chain's native currency.",
+          "example": 10.5,
+          "type": "number"
+        },
+        "floor_price_usd": {
+          "description": "Floor price in US dollars.",
+          "example": 38850,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko NFT collection id.",
+          "example": "pudgy-penguins",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the collection image.",
+          "example": "https://assets.coingecko.com/nft_contracts/images/38/small/pudgy-penguins.png",
+          "type": "string"
+        },
+        "market_cap_native": {
+          "description": "Market capitalisation in the chain's native currency.",
+          "example": 105000,
+          "type": "number"
+        },
+        "market_cap_usd": {
+          "description": "Market capitalisation in US dollars.",
+          "example": 388500000,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the NFT collection.",
+          "example": "Pudgy Penguins",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the collection in the table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "sales_24h": {
+          "description": "Number of sales in the last 24 hours.",
+          "example": 42,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Link to the collection page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/nft/pudgy-penguins",
+          "type": "string"
+        },
+        "volume_24h_native": {
+          "description": "Trading volume over the last 24 hours, in the chain's native currency.",
+          "example": 320.4,
+          "type": "number"
+        },
+        "volume_24h_usd": {
+          "description": "Trading volume over the last 24 hours, in US dollars.",
+          "example": 1185480,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NFTsResponse": {
+      "properties": {
+        "collections": {
+          "description": "NFT collections on this page, one row per collection.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NFTCollectionRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of collections returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/nft?page=1",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NewCoinRow": {
+      "properties": {
+        "chain": {
+          "description": "Blockchain the coin runs on, for example `Solana`.",
+          "example": "Solana",
+          "type": "string"
+        },
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": 5.4,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 107.9,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "fully_diluted_valuation": {
+          "description": "Fully diluted valuation.",
+          "example": 135506,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko coin id. Use it with the coin endpoint.",
+          "example": "purple-troll",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/1/standard/token.png",
+          "type": "string"
+        },
+        "last_added": {
+          "description": "How long ago the coin was listed, as CoinGecko words it, for example `about 14 hours`.",
+          "example": "about 14 hours",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Purple Troll",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 0.0001351,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 5492,
+          "type": "integer"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "PTROLL",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/purple-troll",
+          "type": "string"
+        },
+        "volume_24h": {
+          "description": "Trading volume over the last 24 hours.",
+          "example": 61089.52,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NewCoinsResponse": {
+      "properties": {
+        "coins": {
+          "description": "Recently listed coins on this page.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NewCoinRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of coins returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/new-cryptocurrencies?page=1",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NewsArticle": {
+      "properties": {
+        "coins": {
+          "description": "Coins the article is tagged with.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NewsCoin"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "URL of the article image.",
+          "example": "https://assets.coingecko.com/news/image.jpg",
+          "type": "string"
+        },
+        "published_text": {
+          "description": "When the article was published, as CoinGecko words it, for example `2 hours ago`.",
+          "example": "2 hours ago",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Name of the outlet that published the article.",
+          "example": "CoinDesk",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Short summary of the article.",
+          "example": "A brief summary of the article.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Headline of the article.",
+          "example": "Bitcoin rises as crypto markets recover",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the article.",
+          "example": "https://example.com/news/story",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NewsCoin": {
+      "properties": {
+        "change_percent": {
+          "description": "Price change shown for the coin next to the article, in percent.",
+          "example": 1.2,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.NewsResponse": {
+      "properties": {
+        "articles": {
+          "description": "News articles listed on CoinGecko.",
+          "items": {
+            "$ref": "#/definitions/coingecko.NewsArticle"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of articles returned.",
+          "example": 20,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/news",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchAssetPlatform": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko blockchain platform id.",
+          "example": "ethereum",
+          "type": "string"
+        },
+        "name": {
+          "description": "Blockchain platform name.",
+          "example": "Ethereum",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the chain page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/chains/ethereum",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchCategory": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko category id.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the category.",
+          "example": "Layer 1",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the category.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the category page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/categories/layer-1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchCoin": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko coin id. Use it with the coin endpoint.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/1/standard/bitcoin.png",
+          "type": "string"
+        },
+        "market_cap_rank": {
+          "description": "Market cap rank of the coin.",
+          "example": 1,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchMarket": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko exchange id.",
+          "example": "binance",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the exchange.",
+          "example": "Binance",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of market, for example `exchange`.",
+          "example": "exchange",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the exchange page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/exchanges/binance",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchNFTContract": {
+      "properties": {
+        "address": {
+          "description": "Contract address of the collection.",
+          "example": "0xbd3531da5cf5857e7cfaa92426877b022e612cf8",
+          "type": "string"
+        },
+        "asset_platform_id": {
+          "description": "Id of the blockchain the contract is deployed on, for example `ethereum`.",
+          "example": "ethereum",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko NFT collection id.",
+          "example": "pudgy-penguins",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the NFT collection.",
+          "example": "Pudgy Penguins",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Collection ticker symbol.",
+          "example": "PPG",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the collection page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/nft/pudgy-penguins",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchPost": {
+      "properties": {
+        "description": {
+          "description": "Short description of the article.",
+          "example": "Latest Bitcoin market context.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream search item the typed row does not model (image\nvariants, market-cap and price fields, platform maps and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko article id.",
+          "example": "post-123",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the article.",
+          "example": "Bitcoin market update",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the article.",
+          "example": "https://www.coingecko.com/learn/bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.SearchResponse": {
+      "properties": {
+        "asset_platforms": {
+          "description": "Blockchain platforms matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchAssetPlatform"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "description": "Categories matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchCategory"
+          },
+          "type": "array"
+        },
+        "coins": {
+          "description": "Coins matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchCoin"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream search response outside the result arrays\n(counters, suggestion and metadata blocks and anything else CoinGecko sends).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of results returned per result type.",
+          "example": 10,
+          "type": "integer"
+        },
+        "markets": {
+          "description": "Exchanges and other markets matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchMarket"
+          },
+          "type": "array"
+        },
+        "nft_contracts": {
+          "description": "NFT collections matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchNFTContract"
+          },
+          "type": "array"
+        },
+        "posts": {
+          "description": "CoinGecko articles matching the query.",
+          "items": {
+            "$ref": "#/definitions/coingecko.SearchPost"
+          },
+          "type": "array"
+        },
+        "query": {
+          "description": "Search text that was run.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/search_v2?query=bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TokenUnlockRow": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": 0.2,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 1.4,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Price change over the last 7 days, in percent.",
+          "example": -2.1,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "solv-protocol",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the coin logo.",
+          "example": "https://assets.coingecko.com/coins/images/standard/solv.png",
+          "type": "string"
+        },
+        "market_cap": {
+          "description": "Market capitalisation of the coin.",
+          "example": 101000000,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Solv Protocol",
+          "type": "string"
+        },
+        "next_unlock_amount": {
+          "description": "Number of tokens in the next unlock.",
+          "example": 4800000,
+          "type": "number"
+        },
+        "next_unlock_percent": {
+          "description": "Size of the next unlock, in percent.",
+          "example": 0.28,
+          "type": "number"
+        },
+        "next_unlock_symbol": {
+          "description": "Ticker symbol of the token being unlocked.",
+          "example": "SOLV",
+          "type": "string"
+        },
+        "next_unlock_time_left": {
+          "description": "Time left until the next unlock as CoinGecko displays it, for example `0 Days 09 Hrs 16 Min 49 Sec`.",
+          "example": "0 Days 09 Hrs 16 Min 49 Sec",
+          "type": "string"
+        },
+        "next_unlock_value_usd": {
+          "description": "Value of the next unlock, in US dollars.",
+          "example": 336730,
+          "type": "number"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 0.071,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Position of the coin in the token unlocks table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "released_percent": {
+          "description": "Share of the token supply already released, in percent.",
+          "example": 45.2,
+          "type": "number"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "SOLV",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/solv-protocol",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TokenUnlocksResponse": {
+      "properties": {
+        "coins": {
+          "description": "Coins with upcoming token unlocks.",
+          "items": {
+            "$ref": "#/definitions/coingecko.TokenUnlockRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of coins returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/highlights/incoming-token-unlocks",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TreasuriesResponse": {
+      "properties": {
+        "asset": {
+          "description": "Asset filter applied: `all`, `bitcoin`, `ethereum`, `solana`, `bnb`, `xrp` or `tron`.",
+          "example": "all",
+          "type": "string"
+        },
+        "entities": {
+          "description": "Companies and governments that hold crypto, one row per entity.",
+          "items": {
+            "$ref": "#/definitions/coingecko.TreasuryEntityRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "holder_type": {
+          "description": "Holder filter applied: `all`, `companies` or `governments`.",
+          "example": "all",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of entities returned.",
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/treasuries",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TreasuryEntityRow": {
+      "properties": {
+        "activity_30d": {
+          "description": "Change in holdings over the last 30 days as CoinGecko displays it, for example `+28,677 BTC`.",
+          "example": "+28,677 BTC",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country of the entity.",
+          "example": "United States",
+          "type": "string"
+        },
+        "entity_type": {
+          "description": "Kind of holder, for example `Company`.",
+          "example": "Company",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries everything the source table row holds that the typed fields do not name:\n`cells` (the text of every table cell, in order), `links` (every link's href and text),\n`images` (every image source and alt text) and `attributes` (every data-* attribute on the\nrow and its descendants, such as ids and sparkline sources).",
+          "type": "object"
+        },
+        "id": {
+          "description": "CoinGecko id of the entity.",
+          "example": "strategy",
+          "type": "string"
+        },
+        "mnav": {
+          "description": "Market net asset value multiple (mNAV) as CoinGecko shows it.",
+          "example": 1,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the company or government.",
+          "example": "Strategy",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position of the entity in the treasuries table.",
+          "example": 1,
+          "type": "integer"
+        },
+        "ticker": {
+          "description": "Stock ticker of the entity, for example `MSTR.US`.",
+          "example": "MSTR.US",
+          "type": "string"
+        },
+        "today_value_usd": {
+          "description": "Current value of the holdings, in US dollars.",
+          "example": 65219021341.82,
+          "type": "number"
+        },
+        "top_holdings": {
+          "description": "Largest holding as CoinGecko displays it, for example `+28,677 BTC`.",
+          "example": "+28,677 BTC",
+          "type": "string"
+        },
+        "total_cost_usd": {
+          "description": "Total amount paid for the holdings, in US dollars.",
+          "example": 63870055699,
+          "type": "number"
+        },
+        "url": {
+          "description": "Link to the entity page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/treasuries/companies/strategy",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TrendingCategory": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Change over the last hour, in percent.",
+          "example": 0.2,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Change over the last 24 hours, in percent.",
+          "example": 1.4,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Change over the last 7 days, in percent.",
+          "example": -2.1,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko category id.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the category.",
+          "example": "Layer 1",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the category.",
+          "example": "layer-1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the category page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/categories/layer-1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TrendingCoin": {
+      "properties": {
+        "change_1h_percent": {
+          "description": "Price change over the last hour, in percent.",
+          "example": 0.2,
+          "type": "number"
+        },
+        "change_24h_percent": {
+          "description": "Price change over the last 24 hours, in percent.",
+          "example": 1.4,
+          "type": "number"
+        },
+        "change_7d_percent": {
+          "description": "Price change over the last 7 days, in percent.",
+          "example": -2.1,
+          "type": "number"
+        },
+        "id": {
+          "description": "CoinGecko coin id.",
+          "example": "bitcoin",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the coin.",
+          "example": "Bitcoin",
+          "type": "string"
+        },
+        "price": {
+          "description": "Current price of the coin.",
+          "example": 76535.94,
+          "type": "number"
+        },
+        "symbol": {
+          "description": "Ticker symbol of the coin.",
+          "example": "BTC",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the coin page on CoinGecko.",
+          "example": "https://www.coingecko.com/en/coins/bitcoin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.TrendingResponse": {
+      "properties": {
+        "categories": {
+          "description": "Categories currently trending on CoinGecko.",
+          "items": {
+            "$ref": "#/definitions/coingecko.TrendingCategory"
+          },
+          "type": "array"
+        },
+        "coins": {
+          "description": "Coins currently trending on CoinGecko.",
+          "items": {
+            "$ref": "#/definitions/coingecko.TrendingCoin"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-05-24T00:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of rows returned per list.",
+          "example": 20,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.coingecko.com/en/highlights",
+          "type": "string"
+        },
+        "vs_currency": {
+          "description": "Currency code from the request's vs_currency parameter.",
+          "example": "usd",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.analysisResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.AnalysisResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.categoryCoinsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.CategoryCoinsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.chainDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.ChainDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.chainsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.ChainsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.coinResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.CoinResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.exchangeDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.ExchangeDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.exchangesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.ExchangesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.gainersLosersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.GainersLosersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.globalChartsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.GlobalChartsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.globalResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.GlobalResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.learnArticlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.LearnArticlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.marketsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.MarketsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.newCoinsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.NewCoinsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.newsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.NewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.nftCategoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.NFTCategoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.nftsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.NFTsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.tokenUnlocksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.TokenUnlocksResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.treasuriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.TreasuriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "coingecko.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/coingecko.TrendingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/coingecko/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists CoinGecko coin categories, up to `limit` rows (default and max 100), priced in the `vs_currency` you choose. Each row has its rank, id, slug, name, URL, 1h, 24h and 7d percentage changes, market cap, 24h volume and coin count, where CoinGecko shows them.",
+        "operationId": "coingecko-categories",
+        "parameters": [
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko categories",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/category/{slug}/coins": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the coins in one CoinGecko category, identified by the required `slug` such as `stablecoins`. Paged with `page` (default 1) and `limit` (default and max 100), priced in `vs_currency`. Each coin has rank, symbol, price, 1h to 30d changes, 24h volume, market cap and fully diluted valuation.",
+        "operationId": "coingecko-category-coins",
+        "parameters": [
+          {
+            "description": "CoinGecko category slug such as stablecoins",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "stablecoins"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.categoryCoinsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko category coins",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/chains": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists blockchains from CoinGecko's chains table, up to `limit` rows (default and max 100), in the `vs_currency` you pick. Each chain has its rank, id, name, URL, logo, top gainers, 24h, 7d and 30d changes, 24h volume, TVL, dominance percent and coin count, where shown.",
+        "operationId": "coingecko-chains",
+        "parameters": [
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.chainsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko chains",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/chains/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns sections from a CoinGecko chain detail page. Sections are omitted when not present. This endpoint supports the documented `vs_currency` enum.",
+        "operationId": "coingecko-chain",
+        "parameters": [
+          {
+            "description": "CoinGecko chain id such as ethereum",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "Rows per section to return, default 20, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.chainDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko chain detail",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/coin/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns CoinGecko profile, market stats, links, and categories for one coin id. This endpoint supports the documented `vs_currency` enum and is not intended for real-time trading.",
+        "operationId": "coingecko-coin",
+        "parameters": [
+          {
+            "description": "CoinGecko coin id such as bitcoin",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "bitcoin"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.coinResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko coin profile",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/coin/{id}/analysis": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns derived price-chart metrics from CoinGecko public chart JSON. This endpoint supports the documented `vs_currency` enum and is not investment advice or real-time trading data.",
+        "operationId": "coingecko-coin-analysis",
+        "parameters": [
+          {
+            "description": "CoinGecko coin id such as bitcoin",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "bitcoin"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          },
+          {
+            "description": "Chart range",
+            "enum": [
+              "24h",
+              "max"
+            ],
+            "in": "query",
+            "name": "range",
+            "type": "string"
+          },
+          {
+            "description": "Fetch optional CoinGecko chart annotations",
+            "in": "query",
+            "name": "include_annotations",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.analysisResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko coin chart analysis",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/exchange/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns profile stats and market rows from a CoinGecko exchange page. This endpoint supports the documented `vs_currency` enum.",
+        "operationId": "coingecko-exchange",
+        "parameters": [
+          {
+            "description": "CoinGecko exchange id such as binance",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "binance"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.exchangeDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko exchange detail",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/exchanges": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists CoinGecko exchanges from one table chosen by `kind`: `spot` (default), `dex`, `derivatives` or `perp_dex`. Paged with `page` and `limit` (default and max 100). Each exchange has rank, id, name, URL, logo, and, where shown, a trust score and 24h volume in `vs_currency`.",
+        "operationId": "coingecko-exchanges",
+        "parameters": [
+          {
+            "description": "Exchange table kind, default spot",
+            "enum": [
+              "spot",
+              "dex",
+              "derivatives",
+              "perp_dex"
+            ],
+            "in": "query",
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.exchangesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko exchanges",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/gainers-losers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns CoinGecko's top crypto gainers and top losers as two separate arrays, `gainers` and `losers`, each up to `limit` rows (default 20, max 100). Each coin has its rank, symbol, name, price in `vs_currency`, 24h percentage change and 24h volume.",
+        "operationId": "coingecko-gainers-losers",
+        "parameters": [
+          {
+            "description": "Rows per section to return, default 20, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.gainersLosersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko crypto gainers and losers",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/global": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns CoinGecko's global crypto market snapshot: total market cap in USD with its 24-hour and 1-year change, Bitcoin market cap, Bitcoin and Ethereum dominance, stablecoin market cap and share, and the number of coins, exchanges and categories tracked. Takes no parameters.",
+        "operationId": "coingecko-global",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.globalResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko global market snapshot",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/global/charts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a time series for one global crypto metric from CoinGecko: total market cap (default), Bitcoin dominance, altcoin market cap or DeFi market cap. Choose a `range` from `24h` to `max` (default `90d`) and cap points per series with `limit` (default 120, max 500). Each point has a timestamp, datetime and value.",
+        "operationId": "coingecko-global-charts",
+        "parameters": [
+          {
+            "description": "Chart kind, default total_market_cap",
+            "enum": [
+              "total_market_cap",
+              "bitcoin_dominance",
+              "altcoin_market_cap",
+              "defi_market_cap"
+            ],
+            "in": "query",
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "description": "Chart range, default 90d",
+            "enum": [
+              "24h",
+              "7d",
+              "14d",
+              "30d",
+              "90d",
+              "1y",
+              "max"
+            ],
+            "in": "query",
+            "name": "range",
+            "type": "string"
+          },
+          {
+            "description": "Rows per series to return, default 120, max 500",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.globalChartsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko global chart series",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/learn/articles": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists article cards from CoinGecko Learn, optionally narrowed by `category` (`all` by default, `latest`, `guides`, `reviews`, `api` and others), up to `limit` (default 20, max 50). Each card has title, URL, image, category, excerpt, author, published date and, where present, rating score, text and votes.",
+        "operationId": "coingecko-learn-articles",
+        "parameters": [
+          {
+            "description": "Learn category, default all",
+            "enum": [
+              "all",
+              "latest",
+              "airdrop-guides",
+              "coins-and-tokens",
+              "guides",
+              "wallets-and-bridges",
+              "api",
+              "reviews"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Rows to return, default 20, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.learnArticlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko Learn articles",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/markets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns cryptocurrency market rows from CoinGecko. This endpoint supports the documented `vs_currency` enum and is not intended for real-time trading.",
+        "operationId": "coingecko-markets",
+        "parameters": [
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.marketsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko markets",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/new-coins": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists newly listed cryptocurrencies from CoinGecko, paged with `page` (default 1) and `limit` (default and max 100), priced in `vs_currency`. Each coin has its rank, symbol, name, chain, price, 1h and 24h changes, 24h volume, fully diluted valuation and when it was last added.",
+        "operationId": "coingecko-new-coins",
+        "parameters": [
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.newCoinsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko new cryptocurrencies",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns recent crypto news cards from CoinGecko, up to `limit` articles (default 20, max 50). Each article has its title, URL, image URL, summary, publisher and `published_text`, plus the coins it mentions with their id, name, symbol, URL and `change_percent` when present.",
+        "operationId": "coingecko-news",
+        "parameters": [
+          {
+            "description": "Rows to return, default 20, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.newsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko news cards",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/nft/category/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists NFT collections in one CoinGecko NFT category, identified by the required `slug` such as `metaverse`. Paged with `page` and `limit` (default and max 100). Each collection has chain, floor price and market cap in native and USD terms, 24h volume, 24h sales, and 24h, 7d and 30d changes.",
+        "operationId": "coingecko-nft-category",
+        "parameters": [
+          {
+            "description": "CoinGecko NFT category slug such as metaverse",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "metaverse"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.nftCategoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko NFT category",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/nfts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists NFT collections from CoinGecko's main NFT table, paged with `page` (default 1) and `limit` (default and max 100). Each collection has rank, name, chain, floor price, market cap and 24h volume in native and USD terms, 24h sales, and 24h, 7d and 30d percentage changes.",
+        "operationId": "coingecko-nfts",
+        "parameters": [
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.nftsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko NFT collections",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches CoinGecko for the required query `q` and returns matches in separate sections: `coins`, `categories`, `markets`, `nft_contracts`, `asset_platforms` and `posts`, each up to `limit` rows (default 10, max 50). Every section is always an array, and a search with no matches returns empty arrays.",
+        "operationId": "coingecko-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "bitcoin"
+          },
+          {
+            "description": "Rows per section to return, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko discovery search",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/token-unlocks": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns CoinGecko's list of upcoming token unlocks, up to 100 rows. Each row has the coin's name, symbol, rank, price, 1-hour, 24-hour and 7-day change and market cap, the share of supply already released, and the next unlock's amount, percentage, USD value and time remaining.",
+        "operationId": "coingecko-token-unlocks",
+        "parameters": [
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.tokenUnlocksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko incoming token unlocks",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/treasuries": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists entities that hold crypto treasuries, filtered by `asset` (`all`, `bitcoin`, `ethereum`, `solana`, `bnb`, `xrp`, `tron`) and `holder_type` (`all`, `companies`, `governments`), up to `limit` (default and max 100). Setting both filters to non-`all` values is rejected. Rows show holdings, cost, current value, mNAV and 30-day activity.",
+        "operationId": "coingecko-treasuries",
+        "parameters": [
+          {
+            "description": "Treasury asset filter, default all",
+            "enum": [
+              "all",
+              "bitcoin",
+              "ethereum",
+              "solana",
+              "bnb",
+              "xrp",
+              "tron"
+            ],
+            "in": "query",
+            "name": "asset",
+            "type": "string"
+          },
+          {
+            "description": "Treasury holder type filter, default all",
+            "enum": [
+              "all",
+              "companies",
+              "governments"
+            ],
+            "in": "query",
+            "name": "holder_type",
+            "type": "string"
+          },
+          {
+            "description": "Rows to return, default 100, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.treasuriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko crypto treasuries",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    },
+    "/coingecko/trending": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns trending coins and trending categories from CoinGecko's highlights, deduplicated by slug, each section up to `limit` rows (default 20, max 50). Items carry name, URL and, where CoinGecko shows them, price in `vs_currency` and 1h, 24h and 7d percentage changes.",
+        "operationId": "coingecko-trending",
+        "parameters": [
+          {
+            "description": "Rows per section to return, default 20, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Quote currency",
+            "enum": [
+              "btc",
+              "eth",
+              "ltc",
+              "bch",
+              "bnb",
+              "eos",
+              "xrp",
+              "xlm",
+              "link",
+              "dot",
+              "yfi",
+              "sol",
+              "usd",
+              "aed",
+              "ars",
+              "aud",
+              "bdt",
+              "bhd",
+              "bmd",
+              "brl",
+              "cad",
+              "chf",
+              "clp",
+              "cny",
+              "czk",
+              "dkk",
+              "eur",
+              "gbp",
+              "gel",
+              "hkd",
+              "huf",
+              "idr",
+              "ils",
+              "inr",
+              "jpy",
+              "krw",
+              "kwd",
+              "lkr",
+              "mmk",
+              "mxn",
+              "myr",
+              "ngn",
+              "nok",
+              "nzd",
+              "php",
+              "pkr",
+              "pln",
+              "rub",
+              "sar",
+              "sek",
+              "sgd",
+              "thb",
+              "try",
+              "twd",
+              "uah",
+              "vef",
+              "vnd",
+              "zar",
+              "xdr",
+              "xag",
+              "xau",
+              "bits",
+              "sats"
+            ],
+            "in": "query",
+            "name": "vs_currency",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coingecko.trendingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CoinGecko trending highlights",
+        "tags": [
+          "coingecko"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "coingecko"
+    }
+  ]
+}

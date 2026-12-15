@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/coingecko",
+  "description": "PHP client for Crawlora's hosted CoinGecko API. Access cryptocurrency markets, exchange details, categories, charts, and trending coins.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "coingecko",
+    "coingecko-api",
+    "coingecko-scraper",
+    "coingecko-data",
+    "coingecko-cryptocurrency-markets",
+    "coingecko-exchange-details",
+    "coingecko-categories",
+    "coingecko-charts",
+    "coingecko-trending-coins"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Coingecko\\": "php/src/Crawlora/Coingecko/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Coingecko\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=coingecko-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-coingecko",
+    "docs": "https://github.com/Crawlora-org/crawlora-coingecko/blob/main/php/README.md"
+  }
+}
